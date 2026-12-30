@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>「頭の良さ偏差値」診断テスト（ハイブリッド版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            num: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 55%, #090d16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .option-btn {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:active {
+      transform: scale(0.985);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
+
+  <!-- ヘッダー -->
+  <header class="w-full max-w-2xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-black text-sm shadow-lg shadow-indigo-500/30">IQ+</span>
+      <span class="font-bold text-sm sm:text-base tracking-tight text-slate-200">頭の良さ偏差値診断</span>
+    </div>
+    <span id="header-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800/90 text-indigo-300 border border-indigo-500/30">
+      ハイブリッド測定 v1.0
+    </span>
+  </header>
+
+  <!-- メインコンテナ -->
+  <main class="w-full max-w-2xl mx-auto px-4 py-4 flex-1 flex flex-col justify-center">
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="glass-card rounded-3xl p-6 sm:p-9 shadow-2xl animate-fade-up">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold mb-4">
+        <span>🧠 自己評価 × 実践思考テスト</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white mb-4">
+        あなたの<span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300">「頭の良さ偏差値」</span>を測定しよう
+      </h1>
+
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+        学力偏差値ではなく、日常の<strong>『地頭・機転・問題解決力』</strong>を5つの因子×思考ケース問題で偏差値化します（全30問・所要時間約3〜4分）。
+      </p>
+
+      <!-- テスト構成カード -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+        <div class="rounded-2xl bg-slate-900/70 border border-slate-700/70 p-4">
+          <div class="text-xs font-bold text-indigo-400 mb-1">第1部：質問紙法（25問）</div>
+          <div class="text-sm font-bold text-white mb-1">思考習慣・自己認知の測定</div>
+          <p class="text-xs text-slate-400 leading-relaxed">構造化・柔軟性・メタ認知・アナロジー・実践力の5因子を5件法でスコア化。</p>
+        </div>
+        <div class="rounded-2xl bg-slate-900/70 border border-slate-700/70 p-4">
+          <div class="text-xs font-bold text-emerald-400 mb-1">第2部：思考ケース（5問）</div>
+          <div class="text-sm font-bold text-white mb-1">リアルな判断力・機転の測定</div>
+          <p class="text-xs text-slate-400 leading-relaxed">自己評価の歪み（過大・過小評価）を補正する実践4択ケース問題。</p>
+        </div>
+      </div>
+
+      <button id="btn-start" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-indigo-600/30 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+        診断をスタートする（全30問）
+      </button>
+
+      <div class="mt-5 text-center">
+        <button id="btn-debug" type="button" class="text-xs text-slate-500 hover:text-slate-300 underline underline-offset-4 transition cursor-pointer">
+          デバッグ用：ランダム回答で即結果を見る
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 第2部への切り替えバナー画面 -->
+    <section id="screen-transition" class="hidden glass-card rounded-3xl p-7 sm:p-10 shadow-2xl text-center animate-fade-up">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-3xl">
+        ⚡
+      </div>
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">PART 1 COMPLETED!</div>
+      <h2 class="text-xl sm:text-2xl font-black text-white mb-3 leading-snug">
+        ここから第2部：実践ケース問題（全5問）！
+      </h2>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-7 max-w-md mx-auto">
+        あなたの<strong>実際の思考のクセ</strong>を測ります。知識は不要です。「自分ならどう考えるか・どう動くか」に最も近い選択肢を直感で選んでください。
+      </p>
+      <button id="btn-start-part2" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base shadow-lg shadow-emerald-500/25 transition cursor-pointer">
+        実践ケース問題へ進む →
+      </button>
+    </section>
+
+    <!-- 3. 質問・回答画面（第1部・第2部共通） -->
+    <section id="screen-quiz" class="hidden glass-card rounded-3xl p-5 sm:p-8 shadow-2xl">
+      <!-- 進捗バー -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span id="quiz-part-label" class="text-indigo-400">第1部：思考習慣チェック</span>
+          <span class="font-num text-slate-300"><span id="quiz-current-num" class="text-white text-sm">1</span> / 30</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full transition-all duration-300" style="width: 3.3%;"></div>
+        </div>
+      </div>
+
+      <!-- 問題文エリア -->
+      <div id="question-container" class="animate-fade-up">
+        <div id="question-tag" class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 mb-3">
+          Q1
+        </div>
+        <h2 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-relaxed mb-6 min-h-[4.5rem]">
+          問題文がここに表示されます
+        </h2>
+
+        <!-- 選択肢リスト -->
+        <div id="options-container" class="space-y-3">
+          <!-- JSで動的生成 -->
+        </div>
+      </div>
+
+      <!-- フッター操作（戻るボタン） -->
+      <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+        <button id="btn-prev" type="button" class="text-xs sm:text-sm font-medium text-slate-400 hover:text-white flex items-center gap-1 py-2 px-3 rounded-xl hover:bg-slate-800/70 transition cursor-pointer">
+          ← 前の質問に戻る
+        </button>
+        <span class="text-xs text-slate-500">タップで自動進行</span>
+      </div>
+    </section>
+
+    <!-- 4. 結果画面 -->
+    <section id="screen-result" class="hidden space-y-5 animate-fade-up pb-8">
+
+      <!-- メインスコアカード -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl text-center relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="text-xs font-bold tracking-widest text-indigo-300 uppercase mb-1">YOUR HYBRID INTELLIGENCE SCORE</div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-200 mb-3">あなたの「頭の良さ偏差値」は…</h2>
+
+        <!-- 総合偏差値 -->
+        <div class="my-2 flex items-baseline justify-center gap-1">
+          <span class="text-sm font-bold text-slate-400 mr-1">偏差値</span>
+          <span id="res-total-t" class="font-num text-6xl sm:text-7xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-indigo-300">
+            62.4
+          </span>
+        </div>
+
+        <!-- 診断タイプ称号バッジ -->
+        <div class="mt-3 mb-5">
+          <span id="res-type-badge" class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-600/90 to-sky-600/90 border border-indigo-300/30 text-white font-black text-sm sm:text-base shadow-lg">
+            【覚醒した戦略家タイプ】
+          </span>
+        </div>
+
+        <p id="res-type-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto mb-6">
+          自己認識と実践的な判断力が非常に高いレベルで一致している、真の実力派タイプです。
+        </p>
+
+        <!-- 主観 vs 客観 比較ボックス -->
+        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4">
+          <div class="border-r border-slate-800 pr-2">
+            <div class="text-[11px] font-bold text-indigo-300 mb-0.5">主観偏差値（質問紙25問）</div>
+            <div id="res-part1-t" class="font-num text-2xl sm:text-3xl font-extrabold text-white">60.5</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">自己評価・思考習慣</div>
+          </div>
+          <div class="pl-2">
+            <div class="text-[11px] font-bold text-emerald-300 mb-0.5">客観偏差値（ケース5問）</div>
+            <div id="res-part2-t" class="font-num text-2xl sm:text-3xl font-extrabold text-emerald-400">64.0</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">実践判断・機転力</div>
+          </div>
+        </div>
+        <div id="res-gap-note" class="mt-3 text-xs font-medium text-slate-400">
+          主観と客観のギャップ：+3.5（自己客観視が正確です）
+        </div>
+      </div>
+
+      <!-- X（Twitter）シェア＆画像保存アクション -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-xl">
+        <div class="text-center text-xs font-bold text-slate-300 mb-3">
+          ＼ 結果をX（Twitter）でシェアして友達と比べよう ／
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="btn-share-x" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-black hover:bg-neutral-900 border border-slate-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>結果をXでポストする</span>
+          </button>
+
+          <button id="btn-save-img" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition cursor-pointer">
+            <span>📸</span>
+            <span>結果画像を保存（添付用）</span>
+          </button>
+        </div>
+        <p id="save-feedback" class="hidden text-center text-xs text-emerald-400 font-bold mt-2.5">
+          ✅ 結果カードをPNG画像として保存しました！Xの投稿画面で画像を添付できます。
+        </p>
+      </div>
+
+      <!-- 5因子レーダーチャート＆詳細分析 -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl">
+        <h3 class="text-base sm:text-lg font-black text-white mb-1 flex items-center gap-2">
+          <span>📊</span> 5つの「頭の良さ因子」プロファイル
+        </h3>
+        <p class="text-xs text-slate-400 mb-5">点線（内側）が平均値「偏差値50」のラインです</p>
+
+        <!-- レーダーチャートCanvas -->
+        <div class="w-full max-w-sm mx-auto aspect-square mb-6">
+          <canvas id="radar-canvas" class="w-full h-full"></canvas>
+        </div>
+
+        <!-- 因子別バーリスト -->
+        <div id="factor-bars-container" class="space-y-4 mb-6">
+          <!-- JSで動的生成 -->
+        </div>
+
+        <!-- 最強の武器 & 伸びしろ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-slate-800">
+          <div class="rounded-2xl bg-indigo-950/50 border border-indigo-500/30 p-4">
+            <div class="text-xs font-bold text-indigo-300 mb-1">🔥 あなたの最強の武器</div>
+            <div id="res-best-factor" class="text-sm font-black text-white mb-1">F1: 構造化・抽象化力（偏差値 66.2）</div>
+            <p id="res-best-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-700/70 p-4">
+            <div class="text-xs font-bold text-amber-300 mb-1">🌱 さらなる伸びしろ</div>
+            <div id="res-weak-factor" class="text-sm font-black text-white mb-1">F5: 実践的課題解決力（偏差値 51.0）</div>
+            <p id="res-weak-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 再挑戦ボタン -->
+      <div class="text-center pt-2">
+        <button id="btn-retry" type="button" class="px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition cursor-pointer">
+          ↻ 最初からもう一度診断する
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="w-full max-w-2xl mx-auto px-4 py-4 text-center text-[11px] text-slate-500">
+    ※本テストは心理測定学の因子モデルと行動意思決定理論をベースにしたエンターテインメント診断です。
+  </footer>
+
+  <!-- シェア画像生成用の非表示Canvas -->
+  <canvas id="share-card-canvas" width="1200" height="630" class="hidden"></canvas>
+
+  <script>
+    /**
+     * 1. データ定義：第1部（25問）と第2部（5問）
+     */
+    const FACTORS = {
+      F1: {
+        id: 'F1',
+        name: '構造化・抽象化力',
+        shortName: '構造化力',
+        strongDesc: '複雑な事象から本質や共通パターンを瞬時に抜き出し、シンプルに整理できる参謀タイプです。',
+        weakDesc: '細部に入る前に「要するに一言で言うと何か？」と全体像を言葉にする習慣をつけるとさらに伸びます。'
+      },
+      F2: {
+        id: 'F2',
+        name: '認知的柔軟性',
+        shortName: '柔軟性',
+        strongDesc: '前提が崩れても固執せず、別の視点や代替ルートへ素早く切り替えられる高い適応力を持っています。',
+        weakDesc: '想定外の事態が起きたときは「別のやり方があるとしたら？」と意図的に3案出すクセをつけると強みになります。'
+      },
+      F3: {
+        id: 'F3',
+        name: 'メタ認知・自己客観視',
+        shortName: 'メタ認知',
+        strongDesc: '自分の理解の限界や思考のバイアスを冷静に俯瞰でき、議論や判断のズレを早期修正できます。',
+        weakDesc: '意見が対立したときこそ「自分の前提がズレている可能性は？」と一歩引いて自問すると精度が跳ね上がります。'
+      },
+      F4: {
+        id: 'F4',
+        name: '転移・アナロジー力',
+        shortName: 'アナロジー力',
+        strongDesc: '異なる分野の知識をつなぎ合わせ、誰にでも伝わる秀逸な「例え話」に翻訳できる発想力の持ち主です。',
+        weakDesc: '新しい概念に出会ったとき「これって日常の〇〇に似てるな」と身近なものに例える遊びが効果的です。'
+      },
+      F5: {
+        id: 'F5',
+        name: '実践的課題解決力',
+        shortName: '実践解決力',
+        strongDesc: '時間や情報の制約がある中で、完璧主義に陥らず最も重要なボトルネックから片付ける実行力があります。',
+        weakDesc: '100点を目指して手が止まる前に「まず70点で動かしながら直す」意識を持つとアウトプットが加速します。'
+      }
+    };
+
+    const PART1_QUESTIONS = [
+      // F1: 構造化・抽象化力
+      { id: 'Q1', factor: 'F1', reverse: false, text: '複雑な話を聞いたとき、要点を一言で要約できる。' },
+      { id: 'Q2', factor: 'F1', reverse: false, text: '複数の問題が同時に起きても、最も重要な根本原因を見抜ける。' },
+      { id: 'Q3', factor: 'F1', reverse: false, text: '細かい作業を始める前に、全体の枠組みやゴールを整理する。' },
+      { id: 'Q4', factor: 'F1', reverse: true,  text: '物事を順序立てて説明するのが苦手で、話が長くなりがちだ。' },
+      { id: 'Q5', factor: 'F1', reverse: true,  text: '全体像を把握するより、目の前の細かい部分ばかりに気を取られてしまう。' },
+
+      // F2: 認知的柔軟性（切り替え力）
+      { id: 'Q6', factor: 'F2', reverse: false, text: '自分の考えが間違っていると気づいたら、すぐに意見や方針を修正できる。' },
+      { id: 'Q7', factor: 'F2', reverse: false, text: '計画通りにいかない事態が起きても、別の代替案を素早く思いつける。' },
+      { id: 'Q8', factor: 'F2', reverse: false, text: '自分とは正反対の意見であっても、相手なりの理屈を理解できる。' },
+      { id: 'Q9', factor: 'F2', reverse: true,  text: '一度決めたやり方やルールを変えることに強い抵抗を感じる。' },
+      { id: 'Q10', factor: 'F2', reverse: true, text: '予想外のトラブルが起きると、頭が真っ白になって動きが止まる。' },
+
+      // F3: メタ認知・自己客観視
+      { id: 'Q11', factor: 'F3', reverse: false, text: '自分が「どこまで理解していて、何が分かっていないか」を正確に把握している。' },
+      { id: 'Q12', factor: 'F3', reverse: false, text: '議論が噛み合わないとき、「前提の認識がズレているのでは」と立ち止まれる。' },
+      { id: 'Q13', factor: 'F3', reverse: false, text: '感情的になっているときでも、どこかで冷静に自分の状態を観察している。' },
+      { id: 'Q14', factor: 'F3', reverse: true,  text: '自分の思考のクセや思い込みの激しさに、後から気づくことが多い。' },
+      { id: 'Q15', factor: 'F3', reverse: true,  text: '失敗したとき、自分の判断ミスよりも環境や他人のせいにしがちだ。' },
+
+      // F4: 転移・アナロジー力
+      { id: 'Q16', factor: 'F4', reverse: false, text: '専門外の人に説明するとき、相手の身近な例え話を使って伝えられる。' },
+      { id: 'Q17', factor: 'F4', reverse: false, text: '全く異なる分野の出来事に、共通するルールや法則を見つけるのが得意だ。' },
+      { id: 'Q18', factor: 'F4', reverse: false, text: '新しい道具や仕組みに触れたとき、過去の似た経験を応用してすぐ使いこなせる。' },
+      { id: 'Q19', factor: 'F4', reverse: true,  text: 'ある場面で学んだ知識を、別の状況に応用して活かすのが苦手だ。' },
+      { id: 'Q20', factor: 'F4', reverse: true,  text: '物事を「要するに〇〇と同じだ」と別のものに例える発想はあまり浮かばない。' },
+
+      // F5: 実践的課題解決力
+      { id: 'Q21', factor: 'F5', reverse: false, text: '情報がすべて揃っていない状態でも、仮説を立てて行動を始められる。' },
+      { id: 'Q22', factor: 'F5', reverse: false, text: '100点を目指して時間をかけすぎるより、期限内に70点の合格点を出す判断ができる。' },
+      { id: 'Q23', factor: 'F5', reverse: false, text: '相手や状況に合わせて、説明の詳しさや言葉の選び方を調整している。' },
+      { id: 'Q24', factor: 'F5', reverse: true,  text: '完璧な準備が整うまで、なかなか最初の一歩を踏み出せない。' },
+      { id: 'Q25', factor: 'F5', reverse: true,  text: '優先順位をつけるのが苦手で、重要度の低い作業に時間を奪われがちだ。' }
+    ];
+
+    const LIKERT_OPTIONS = [
+      { value: 5, label: '5. 非常に当てはまる' },
+      { value: 4, label: '4. やや当てはまる' },
+      { value: 3, label: '3. どちらともいえない' },
+      { value: 2, label: '2. あまり当てはまらない' },
+      { value: 1, label: '1. 全く当てはまらない' }
+    ];
+
+    const PART2_CASES = [
+      {
+        id: 'C1',
+        factor: 'F1',
+        tag: '実践ケース 1 / 5【構造化・抽象化】',
+        text: '「①地元の路線バスの赤字廃止」「②サブスク動画サービスの解約増加」「③地域の商店街のシャッター通り化」「④ジムの幽霊会員の退会ラッシュ」。これら4つに共通する本質的な構造として最も適切なものは？',
+        options: [
+          { text: '固定費の維持コストに対し、利用者の「利用頻度と対価のバランス」が崩れている構造', score: 10 },
+          { text: '若者離れや少子高齢化によって、顧客の絶対数が減少している構造', score: 6 },
+          { text: 'インターネットやデジタル化への対応が遅れ、利便性で負けている構造', score: 2 },
+          { text: '運営側の宣伝不足により、サービスの良さが新規顧客に伝わっていない構造', score: 2 }
+        ]
+      },
+      {
+        id: 'C2',
+        factor: 'F2',
+        tag: '実践ケース 2 / 5【認知的柔軟性】',
+        text: '週末の地域イベントの屋外ステージ企画で、当日の朝に「昼から本降りの雨」の予報が出た。屋内会場は確保できない。最も柔軟で現実的な次善策は？',
+        options: [
+          { text: 'ステージ企画は潔く中止し、雨宿りできる軒先やテントで「参加者同士が少人数で交流できるミニ企画」へ即座に切り替える', score: 10 },
+          { text: '雨が止む可能性に賭けて、開始時間を2時間遅らせて天候の回復をひたすら待つ', score: 6 },
+          { text: '観客が濡れるのを覚悟で、レインコートを自費で大量購入して予定通りのプログラムを強行する', score: 2 },
+          { text: 'イベント自体をまるごと翌月に延期し、全出演者と関係者に謝罪と日程再調整の連絡を入れる', score: 2 }
+        ]
+      },
+      {
+        id: 'C3',
+        factor: 'F3',
+        tag: '実践ケース 3 / 5【メタ認知・自己客観視】',
+        text: '会議であなたの提案に対し、同僚から「それ、前提条件が現実と合ってないよ」と鋭い指摘を受けた。最初の0.5秒で最もメタ認知が働いている反応は？',
+        options: [
+          { text: '「確かに自分の見落としがあるかも。どの部分の前提がズレていますか？」と自分の認知の死角を特定しにいく', score: 10 },
+          { text: '表面上は冷静に聞きつつ、内心では「あの人はいつも批判的だ」と相手の性格に原因を求める', score: 6 },
+          { text: '「いや、でもこのデータを見れば正しいはずです」と即座に反論して自分の正当性を守ろうとする', score: 2 },
+          { text: '「すみません、私の勉強不足でした」と内容を確認せずにとりあえず謝ってその場を収める', score: 2 }
+        ]
+      },
+      {
+        id: 'C4',
+        factor: 'F4',
+        tag: '実践ケース 4 / 5【転移・アナロジー力】',
+        text: '「ブロックチェーン（分散型台帳）」の改ざんしにくさを、小学生にも一発で伝わる例え話で説明するならどれが最も本質を捉えている？',
+        options: [
+          { text: '「クラス全員が同じ連絡帳を持っていて、誰かが書き込むたびに全員のノートに同時にコピーされる仕組み。1人だけこっそり書き換えても全員と照らし合わせればすぐバレる」', score: 10 },
+          { text: '「暗号で書かれた秘密の手紙を、特別な解読メガネを持っている人だけが読めるようにする仕組み」', score: 6 },
+          { text: '「ものすごく頑丈な金庫の中に大事なノートを入れて、世界一複雑な鍵を100個かけて誰も開けられないようにする仕組み」', score: 2 },
+          { text: '「先生の机の上にある1冊の出席簿を、毎日防犯カメラで24時間監視し続ける仕組み」', score: 2 }
+        ]
+      },
+      {
+        id: 'C5',
+        factor: 'F5',
+        tag: '実践ケース 5 / 5【実践的課題解決力】',
+        text: '重要なプレゼンの開始15分前にトラブルが3つ同時発生！あなた1人で対応するならどれを最優先する？',
+        options: [
+          { text: '「プロジェクターが映らない（予備ケーブル確認・なければ資料をスマホ/QRで共有する手配）」——プレゼン成立の絶対条件（ボトルネック）を最優先で解消する', score: 10 },
+          { text: '「オンライン参加者の1人から『ZoomのURLが見当たらない』と連絡が来た」——待たせると失礼なので個別返信を優先する', score: 6 },
+          { text: '「配布資料の誤字（1ページ目の日付が昨年になっている）」——最初に目に入る部分なので急いで修正シールを貼る', score: 2 },
+          { text: '3つすべてを完璧に直してから始めようと、開始時間を遅らせる交渉に走る', score: 2 }
+        ]
+      }
+    ];
+
+    /**
+     * 2. アプリケーション状態管理
+     */
+    let shuffledPart1 = [];
+    let shuffledPart2 = [];
+    let currentIndex = 0; // 0 〜 29
+    let answers = new Array(30).fill(null);
+    let isTransitioning = false;
+    let latestResult = null;
+
+    // ユーティリティ：配列シャッフル（Fisher-Yates）
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // 画面切り替え
+    function showScreen(screenId) {
+      ['screen-start', 'screen-transition', 'screen-quiz', 'screen-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // テスト初期化・開始
+    function initTest() {
+      shuffledPart1 = shuffleArray(PART1_QUESTIONS);
+      // 第2部も選択肢の並び順をランダム化（問題順は1〜5のまま）
+      shuffledPart2 = PART2_CASES.map(c => ({
+        ...c,
+        options: shuffleArray(c.options)
+      }));
+      answers = new Array(30).fill(null);
+      currentIndex = 0;
+      isTransitioning = false;
+      renderQuestion();
+      showScreen('screen-quiz');
+    }
+
+    // 現在の問題を描画
+    function renderQuestion() {
+      const container = document.getElementById('question-container');
+      // アニメーション再トリガー
+      container.classList.remove('animate-fade-up');
+      void container.offsetWidth;
+      container.classList.add('animate-fade-up');
+
+      const total = 30;
+      const num = currentIndex + 1;
+      document.getElementById('quiz-current-num').textContent = num;
+      document.getElementById('quiz-progress-bar').style.width = `${(num / total) * 100}%`;
+
+      const prevBtn = document.getElementById('btn-prev');
+      prevBtn.style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      if (currentIndex < 25) {
+        // 第1部（質問紙）
+        const q = shuffledPart1[currentIndex];
+        document.getElementById('quiz-part-label').textContent = '第1部：思考習慣チェック（5件法）';
+        document.getElementById('quiz-part-label').className = 'text-indigo-400';
+        document.getElementById('question-tag').textContent = `Q${num} / 25`;
+        document.getElementById('question-text').textContent = q.text;
+
+        LIKERT_OPTIONS.forEach(opt => {
+          const isSelected = answers[currentIndex] === opt.value;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `option-btn w-full text-left px-4 py-3.5 rounded-2xl border font-medium text-sm sm:text-base flex items-center justify-between cursor-pointer ${
+            isSelected
+              ? 'bg-indigo-600/30 border-indigo-400 text-white shadow-md shadow-indigo-500/10'
+              : 'bg-slate-900/65 hover:bg-slate-800/90 border-slate-700/80 text-slate-200'
+          }`;
+          btn.innerHTML = `
+            <span>${opt.label}</span>
+            <span class="w-4 h-4 rounded-full border ${isSelected ? 'border-indigo-300 bg-indigo-400' : 'border-slate-600'}"></span>
+          `;
+          btn.addEventListener('click', () => handleSelectAnswer(opt.value));
+          optionsContainer.appendChild(btn);
+        });
+      } else {
+        // 第2部（ケース問題）
+        const caseIdx = currentIndex - 25;
+        const c = shuffledPart2[caseIdx];
+        document.getElementById('quiz-part-label').textContent = '第2部：実践ケース問題（4択）';
+        document.getElementById('quiz-part-label').className = 'text-emerald-400';
+        document.getElementById('question-tag').textContent = c.tag;
+        document.getElementById('question-text').textContent = c.text;
+
+        const labels = ['A', 'B', 'C', 'D'];
+        c.options.forEach((opt, idx) => {
+          const isSelected = answers[currentIndex] === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `option-btn w-full text-left p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed flex items-start gap-3 cursor-pointer ${
+            isSelected
+              ? 'bg-emerald-600/25 border-emerald-400 text-white shadow-md'
+              : 'bg-slate-900/65 hover:bg-slate-800/90 border-slate-700/80 text-slate-200'
+          }`;
+          btn.innerHTML = `
+            <span class="shrink-0 w-6 h-6 rounded-lg font-num font-bold text-xs flex items-center justify-center mt-0.5 ${
+              isSelected ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-300'
+            }">${labels[idx]}</span>
+            <span class="flex-1">${opt.text}</span>
+          `;
+          btn.addEventListener('click', () => handleSelectAnswer(idx));
+          optionsContainer.appendChild(btn);
+        });
+      }
+    }
+
+    // 回答選択時の処理
+    function handleSelectAnswer(val) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      answers[currentIndex] = val;
+
+      // 選択状態を視覚反映してから次へ
+      renderQuestion();
+
+      setTimeout(() => {
+        isTransitioning = false;
+        if (currentIndex === 24) {
+          // 第1部完了 -> 第2部バナーへ
+          currentIndex++;
+          showScreen('screen-transition');
+        } else if (currentIndex < 29) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          // 全30問完了 -> 結果算出
+          calculateAndShowResult();
+        }
+      }, 190);
+    }
+
+    // 前の質問に戻る
+    function handlePrev() {
+      if (isTransitioning || currentIndex === 0) return;
+      currentIndex--;
+      renderQuestion();
+    }
+
+    /**
+     * 3. 偏差値（T得点）算出＆診断ロジック
+     */
+    function calcTScore(raw, mean, sd) {
+      const t = 50 + 10 * ((raw - mean) / sd);
+      return Math.min(80, Math.max(25, Math.round(t * 10) / 10));
+    }
+
+    function calculateAndShowResult() {
+      // 因子ごとの素点集計（第1部: 5〜25点）
+      const factorRaw = { F1: 0, F2: 0, F3: 0, F4: 0, F5: 0 };
+      let part1TotalRaw = 0;
+
+      for (let i = 0; i < 25; i++) {
+        const q = shuffledPart1[i];
+        const rawVal = answers[i] || 3;
+        const score = q.reverse ? (6 - rawVal) : rawVal;
+        factorRaw[q.factor] += score;
+        part1TotalRaw += score;
+      }
+
+      // 第2部の素点集計（10〜50点）＋ 因子ごとのケース得点
+      const factorCaseScore = { F1: 0, F2: 0, F3: 0, F4: 0, F5: 0 };
+      let part2TotalRaw = 0;
+
+      for (let i = 0; i < 5; i++) {
+        const c = shuffledPart2[i];
+        const chosenIdx = answers[25 + i] !== null ? answers[25 + i] : 0;
+        const pts = c.options[chosenIdx].score;
+        factorCaseScore[c.factor] = pts;
+        part2TotalRaw += pts;
+      }
+
+      // 偏差値計算
+      // 因子別偏差値（第1部因子素点 mean=16.5, sd=3.6 に、第2部該当ケース結果の微補正を加味）
+      const factorT = {};
+      Object.keys(FACTORS).forEach(fKey => {
+        const baseT = calcTScore(factorRaw[fKey], 16.5, 3.6);
+        // ケース問題で10点なら+2.5、6点なら0、2点なら-2.5の客観補正
+        const caseBonus = (factorCaseScore[fKey] - 6) * 0.625;
+        factorT[fKey] = Math.min(80, Math.max(25, Math.round((baseT + caseBonus) * 10) / 10));
+      });
+
+      const part1T = calcTScore(part1TotalRaw, 82.5, 14.0);
+      const part2T = calcTScore(part2TotalRaw, 32.0, 9.5);
+      const totalT = Math.round((0.45 * part1T + 0.55 * part2T) * 10) / 10;
+      const gap = Math.round((part2T - part1T) * 10) / 10;
+
+      // 4つの思考タイプ判定
+      let typeTitle = '';
+      let typeDesc = '';
+      if (totalT >= 58 && Math.abs(gap) < 7) {
+        typeTitle = '【覚醒した戦略家タイプ】';
+        typeDesc = '自己認識（主観）と実践の判断力（客観）がともに高水準で一致している真の実力派。状況の本質を見抜き、最短ルートで最適解を出せます。';
+      } else if (gap >= 7) {
+        typeTitle = '【隠れギフテッド・謙虚な職人タイプ】';
+        typeDesc = '自分では「まだまだ」と控えめに評価しがちですが、実際の問題解決テストでは極めて高い機転と処理力を発揮する隠れ優秀層です。';
+      } else if (gap <= -7) {
+        typeTitle = '【理想先行・ビッグマウス予備軍タイプ】';
+        typeDesc = '頭の中のイメージや自己効力感は高い一方、実際のトラブル対応や優先順位付けの場面に大きな伸びしろがあります。冷静な前提確認で一気に化けるタイプ！';
+      } else {
+        typeTitle = '【バランス型・堅実プレイヤータイプ】';
+        typeDesc = '自己評価と実際のパフォーマンスのズレが少なく、極端な弱点がない安定感抜群のタイプ。得意因子をさらに尖らせると圧倒的な武器になります。';
+      }
+
+      // 最強の武器・伸びしろ因子の特定
+      const sortedFactors = Object.keys(FACTORS).sort((a, b) => factorT[b] - factorT[a]);
+      const bestKey = sortedFactors[0];
+      const weakKey = sortedFactors[sortedFactors.length - 1];
+
+      latestResult = {
+        totalT,
+        part1T,
+        part2T,
+        gap,
+        typeTitle,
+        typeDesc,
+        factorT,
+        bestKey,
+        weakKey
+      };
+
+      renderResultScreen(latestResult);
+      showScreen('screen-result');
+    }
+
+    /**
+     * 4. 結果画面の描画 & レーダーチャート
+     */
+    function renderResultScreen(res) {
+      document.getElementById('res-total-t').textContent = res.totalT.toFixed(1);
+      document.getElementById('res-type-badge').textContent = res.typeTitle;
+      document.getElementById('res-type-desc').textContent = res.typeDesc;
+
+      document.getElementById('res-part1-t').textContent = res.part1T.toFixed(1);
+      document.getElementById('res-part2-t').textContent = res.part2T.toFixed(1);
+
+      const gapSign = res.gap >= 0 ? `+${res.gap.toFixed(1)}` : res.gap.toFixed(1);
+      let gapComment = '自己客観視が正確です';
+      if (res.gap >= 7) gapComment = '自己評価以上に実力が高い傾向！';
+      else if (res.gap <= -7) gapComment = '少し自信過剰・理想先行の傾向あり';
+      document.getElementById('res-gap-note').textContent = `客観 − 主観のギャップ：${gapSign}（${gapComment}）`;
+
+      // 因子別プログレスバー描画
+      const barsContainer = document.getElementById('factor-bars-container');
+      barsContainer.innerHTML = '';
+      Object.keys(FACTORS).forEach(key => {
+        const f = FACTORS[key];
+        const val = res.factorT[key];
+        // 25〜80を0〜100%にマッピング
+        const pct = Math.min(100, Math.max(5, ((val - 25) / 55) * 100));
+        const isBest = key === res.bestKey;
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+            <span class="font-bold ${isBest ? 'text-indigo-300' : 'text-slate-200'}">
+              ${f.name} ${isBest ? '👑' : ''}
+            </span>
+            <span class="font-num font-extrabold text-white">偏差値 ${val.toFixed(1)}</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden relative">
+            <div class="h-full rounded-full ${isBest ? 'bg-gradient-to-r from-indigo-500 to-emerald-400' : 'bg-indigo-500/80'}" style="width: ${pct}%"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      // 最強・伸びしろカード
+      const bestF = FACTORS[res.bestKey];
+      const weakF = FACTORS[res.weakKey];
+      document.getElementById('res-best-factor').textContent = `${bestF.name}（偏差値 ${res.factorT[res.bestKey].toFixed(1)}）`;
+      document.getElementById('res-best-desc').textContent = bestF.strongDesc;
+
+      document.getElementById('res-weak-factor').textContent = `${weakF.name}（偏差値 ${res.factorT[res.weakKey].toFixed(1)}）`;
+      document.getElementById('res-weak-desc').textContent = weakF.weakDesc;
+
+      // レーダーチャート描画
+      drawRadarChart(res.factorT);
+    }
+
+    function drawRadarChart(factorT) {
+      const canvas = document.getElementById('radar-canvas');
+      const dpr = window.devicePixelRatio || 1;
+      const size = canvas.parentElement.clientWidth || 320;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, size, size);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxRadius = size * 0.34;
+      const keys = ['F1', 'F2', 'F3', 'F4', 'F5'];
+      const count = keys.length;
+
+      // スケール変換: 偏差値 25〜80 -> 0.0〜1.0
+      const toRatio = (t) => Math.min(1, Math.max(0.05, (t - 25) / 55));
+
+      // 背景ポリゴン（目盛り: 35, 50, 65, 80）
+      const levels = [35, 50, 65, 80];
+      levels.forEach(lvl => {
+        const r = maxRadius * toRatio(lvl);
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        if (lvl === 50) {
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)'; // 偏差値50ラインはエメラルド点線
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.5;
+        } else {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+          ctx.setLineDash([]);
+          ctx.lineWidth = 1;
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // 軸線とラベル
+      ctx.font = '700 12px "Noto Sans JP", sans-serif';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+        const xEnd = cx + maxRadius * Math.cos(angle);
+        const yEnd = cy + maxRadius * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(xEnd, yEnd);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.stroke();
+
+        // ラベル位置
+        const labelR = maxRadius + 28;
+        const lx = cx + labelR * Math.cos(angle);
+        const ly = cy + labelR * Math.sin(angle);
+        const fKey = keys[i];
+        ctx.fillText(FACTORS[fKey].shortName, lx, ly - 7);
+
+        ctx.font = '800 11px "Inter", sans-serif';
+        ctx.fillStyle = '#93c5fd';
+        ctx.fillText(factorT[fKey].toFixed(1), lx, ly + 8);
+        ctx.font = '700 12px "Noto Sans JP", sans-serif';
+        ctx.fillStyle = '#e2e8f0';
+      }
+
+      // ユーザースコアのポリゴン
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const fKey = keys[i];
+        const r = maxRadius * toRatio(factorT[fKey]);
+        const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(99, 102, 241, 0.35)';
+      ctx.fill();
+      ctx.strokeStyle = '#818cf8';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // 頂点のドット
+      for (let i = 0; i < count; i++) {
+        const fKey = keys[i];
+        const r = maxRadius * toRatio(factorT[fKey]);
+        const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+      }
+    }
+
+    /**
+     * 5. X（Twitter）シェア & 結果カード画像（PNG）生成
+     */
+    function shareToX() {
+      if (!latestResult) return;
+      const r = latestResult;
+      const bestName = FACTORS[r.bestKey].name;
+      const gapStr = r.gap >= 0 ? `+${r.gap.toFixed(1)}` : r.gap.toFixed(1);
+
+      const text = [
+        `私の「頭の良さ偏差値」は【 ${r.totalT.toFixed(1)} 】でした！`,
+        `診断タイプ：${r.typeTitle}`,
+        `主観偏差値 ${r.part1T.toFixed(1)} ／ 客観偏差値 ${r.part2T.toFixed(1)}（ギャップ ${gapStr}）`,
+        `最強の武器：${bestName}`,
+        ``,
+        `#頭の良さ偏差値診断`
+      ].join('\n');
+
+      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function downloadResultImage() {
+      if (!latestResult) return;
+      const r = latestResult;
+      const canvas = document.getElementById('share-card-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1200;
+      const H = 630;
+
+      // 背景グラデーション
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0f172a');
+      bg.addColorStop(0.5, '#1e1b4b');
+      bg.addColorStop(1, '#090d16');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 枠線カード
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+      ctx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
+      ctx.lineWidth = 3;
+      roundRect(ctx, 44, 44, W - 88, H - 88, 32, true, true);
+
+      // ヘッダーラベル
+      ctx.fillStyle = '#a5b4fc';
+      ctx.font = 'bold 24px "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('「頭の良さ偏差値」診断テスト（ハイブリッド版）', 90, 115);
+
+      // メイン偏差値
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 34px "Noto Sans JP", sans-serif';
+      ctx.fillText('総合偏差値', 90, 235);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 132px "Inter", sans-serif';
+      ctx.fillText(r.totalT.toFixed(1), 280, 248);
+
+      // タイプバッジ
+      ctx.fillStyle = '#4f46e5';
+      roundRect(ctx, 90, 290, 560, 62, 16, true, false);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px "Noto Sans JP", sans-serif';
+      ctx.fillText(r.typeTitle, 114, 331);
+
+      // 主観 vs 客観ボックス
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      roundRect(ctx, 90, 385, 560, 140, 20, true, false);
+
+      ctx.fillStyle = '#a5b4fc';
+      ctx.font = 'bold 20px "Noto Sans JP", sans-serif';
+      ctx.fillText('主観（質問紙25問）', 120, 430);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 44px "Inter", sans-serif';
+      ctx.fillText(r.part1T.toFixed(1), 120, 488);
+
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = 'bold 20px "Noto Sans JP", sans-serif';
+      ctx.fillText('客観（実践ケース5問）', 370, 430);
+      ctx.fillStyle = '#34d399';
+      ctx.font = '800 44px "Inter", sans-serif';
+      ctx.fillText(r.part2T.toFixed(1), 370, 488);
+
+      // 右側：5因子ミニバーチャート
+      const keys = ['F1', 'F2', 'F3', 'F4', 'F5'];
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 22px "Noto Sans JP", sans-serif';
+      ctx.fillText('5因子プロファイル（平均=50）', 710, 155);
+
+      keys.forEach((k, idx) => {
+        const y = 210 + idx * 68;
+        const val = r.factorT[k];
+        const pct = Math.min(1, Math.max(0.08, (val - 25) / 55));
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = 'bold 20px "Noto Sans JP", sans-serif';
+        ctx.fillText(FACTORS[k].shortName, 710, y);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 22px "Inter", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(val.toFixed(1), 1105, y);
+        ctx.textAlign = 'left';
+
+        // バー背景
+        ctx.fillStyle = '#1e293b';
+        roundRect(ctx, 710, y + 12, 395, 16, 8, true, false);
+
+        // バー本体
+        ctx.fillStyle = k === r.bestKey ? '#34d399' : '#6366f1';
+        roundRect(ctx, 710, y + 12, 395 * pct, 16, 8, true, false);
+      });
+
+      // PNGダウンロード発火
+      const link = document.createElement('a');
+      link.download = `smart_deviation_${r.totalT.toFixed(1)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      const fb = document.getElementById('save-feedback');
+      fb.classList.remove('hidden');
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    /**
+     * 6. デバッグ用ランダム即診断
+     */
+    function runDebugRandomTest() {
+      shuffledPart1 = shuffleArray(PART1_QUESTIONS);
+      shuffledPart2 = PART2_CASES.map(c => ({
+        ...c,
+        options: shuffleArray(c.options)
+      }));
+      for (let i = 0; i < 25; i++) {
+        answers[i] = Math.floor(Math.random() * 5) + 1;
+      }
+      for (let i = 25; i < 30; i++) {
+        answers[i] = Math.floor(Math.random() * 4);
+      }
+      calculateAndShowResult();
+    }
+
+    // イベントリスナー登録
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('btn-start').addEventListener('click', initTest);
+      document.getElementById('btn-start-part2').addEventListener('click', () => {
+        renderQuestion();
+        showScreen('screen-quiz');
+      });
+      document.getElementById('btn-prev').addEventListener('click', handlePrev);
+      document.getElementById('btn-share-x').addEventListener('click', shareToX);
+      document.getElementById('btn-save-img').addEventListener('click', downloadResultImage);
+      document.getElementById('btn-retry').addEventListener('click', initTest);
+      document.getElementById('btn-debug').addEventListener('click', runDebugRandomTest);
+    });
+
+    // リサイズ時にレーダーチャート再描画
+    window.addEventListener('resize', () => {
+      if (latestResult && !document.getElementById('screen-result').classList.contains('hidden')) {
+        drawRadarChart(latestResult.factorT);
+      }
+    });
+  </script>
+</body>
+</html>
