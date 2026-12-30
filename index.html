@@ -228,7 +228,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button id="btn-share-x" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-black hover:bg-neutral-900 border border-slate-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            <span>結果をXでポストする</span>
+            <span>結果をXで共有・添付する</span>
           </button>
 
           <button id="btn-save-img" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition cursor-pointer">
@@ -845,11 +845,12 @@
     /**
      * 5. X（Twitter）シェア & 結果カード画像（PNG）生成
      */
-    function shareToX() {
+    async function shareToX() {
       if (!latestResult) return;
       const r = latestResult;
       const bestName = FACTORS[r.bestKey].name;
       const gapStr = r.gap >= 0 ? `+${r.gap.toFixed(1)}` : r.gap.toFixed(1);
+      const pageUrl = window.location.href.split('#')[0];
 
       const text = [
         `私の「頭の良さ偏差値」は【 ${r.totalT.toFixed(1)} 】でした！`,
@@ -857,14 +858,34 @@
         `主観偏差値 ${r.part1T.toFixed(1)} ／ 客観偏差値 ${r.part2T.toFixed(1)}（ギャップ ${gapStr}）`,
         `最強の武器：${bestName}`,
         ``,
-        `#頭の良さ偏差値診断`
+        `#頭の良さ偏差値診断`,
+        pageUrl
       ].join('\n');
+
+      const canvas = generateResultCard();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const fileName = `smart_deviation_${r.totalT.toFixed(1)}.png`;
+
+      if (blob && navigator.canShare) {
+        const file = new File([blob], fileName, { type: 'image/png' });
+        const shareData = { files: [file], text };
+
+        if (navigator.canShare(shareData)) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+          }
+        }
+      }
 
       const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
       window.open(shareUrl, '_blank', 'noopener,noreferrer');
+      downloadResultImage();
     }
 
-    function downloadResultImage() {
+    function generateResultCard() {
       if (!latestResult) return;
       const r = latestResult;
       const canvas = document.getElementById('share-card-canvas');
@@ -955,6 +976,14 @@
         ctx.fillStyle = k === r.bestKey ? '#34d399' : '#6366f1';
         roundRect(ctx, 710, y + 12, 395 * pct, 16, 8, true, false);
       });
+
+      return canvas;
+    }
+
+    function downloadResultImage() {
+      if (!latestResult) return;
+      const r = latestResult;
+      const canvas = generateResultCard();
 
       // PNGダウンロード発火
       const link = document.createElement('a');
